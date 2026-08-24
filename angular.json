@@ -17,23 +17,19 @@
             },
             "development": {
               "tsConfig": "projects/scion/microfrontend-platform/tsconfig.lib.json"
+            },
+            "unittest": {
+              "tsConfig": "projects/scion/microfrontend-platform/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
         },
         "test": {
-          "builder": "@angular/build:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "main": "projects/scion/microfrontend-platform/src/test.ts",
+            "browsers": ["chromium"],
             "tsConfig": "projects/scion/microfrontend-platform/tsconfig.spec.json",
-            "karmaConfig": "projects/scion/microfrontend-platform/karma.conf.js",
-            "assets": [
-              {
-                "glob": "**/*.script.js",
-                "input": "dist/lib",
-                "output": "/lib"
-              }
-            ]
+            "runnerConfig": "projects/scion/microfrontend-platform/vitest.config.ts"
           }
         },
         "lint": {
@@ -79,11 +75,11 @@
           }
         },
         "test": {
-          "builder": "@angular/build:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "main": "projects/scion/microfrontend-platform.client-application-bundle-analyzer/src/test.ts",
+            "buildTarget": "@scion/microfrontend-platform.client-application-bundle-analyzer:build",
             "tsConfig": "projects/scion/microfrontend-platform.client-application-bundle-analyzer/tsconfig.spec.json",
-            "karmaConfig": "projects/scion/microfrontend-platform.client-application-bundle-analyzer/karma.conf.js",
+            "runnerConfig": "projects/scion/microfrontend-platform.client-application-bundle-analyzer/vitest.config.ts",
             "watch": false
           }
         },

@@ -10,7 +10,7 @@
     "inlineSources": true,
     "types": []
   },
-    "include": [
+  "include": [
     "src/**/*.ts"
   ],
   "exclude": [

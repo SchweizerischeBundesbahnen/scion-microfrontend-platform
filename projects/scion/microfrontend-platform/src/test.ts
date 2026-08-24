@@ -11,7 +11,7 @@
 /******************************************************************************************************************************************
  * ## Project-specific Customizations
  * - We do not activate `zone.js` nor Angular Testbed as SCION Microfrontend Platform is framework-agnostic.
- * - To simulate asynchronous passage of time, use Jasmine clock instead of Angular fakeAsync zone (tick, flush).
+ * - To simulate asynchronous passage of time, use Vitest fake timers instead of Angular fakeAsync zone (tick, flush).
  *
  * ## Microfrontend in Unit Tests
  *   - create a *.script.ts file with code to be loaded into the iframe.
@@ -20,12 +20,8 @@
  *   - in the script, connect to the host via {@link MicrofrontendPlatformClient.connect}.
  *
  * Setup:
- *   - We use Karma testrunner to serve and watch script files, enabling us to load script files into iframes and to automatically
- *     re-run tests when script files change.
- *   - We use `karma-esbuild` plugin to transpile script files into js files using `esbuild`.
- *   - Transpiled script files are served by Karma testrunner under `base/PATH_TO_SCRIPT`.
- *   - Loading a transpiled script file into the browser exposes its exported values under the global variable `esbuild_script`.
- *   - See karma.conf.js for more information.
+ *   - The Vitest dev server bundles each requested fixture script with esbuild and serves it from memory (see `vitest.config.ts`).
+ *   - Loading a bundle in an iframe exposes its exports under the global variable `esbuild_script`.
  *
  *
  *     #### Script: "src/lib/microfrontend.script.ts"
@@ -35,7 +31,7 @@
  *     }
  *     ```
  *
- *     #### Transpiled Script: "src/lib/microfrontend.script.js" served under "base/src/lib/microfrontend.script.js"
+ *     #### In-memory bundle served at "/lib/microfrontend.script.ts"
  *     ```js
  *     var esbuild_script = (() => {
  *      ...
