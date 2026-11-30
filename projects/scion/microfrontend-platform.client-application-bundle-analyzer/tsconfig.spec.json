@@ -3,6 +3,7 @@
 {
   "extends": "../../../tsconfig.json",
   "compilerOptions": {
+    "rootDir": "../../..",
     "outDir": "../../../out-tsc/microfrontend-platform.client-application-bundle-analyzer.spec",
     "types": [
       "jasmine"
