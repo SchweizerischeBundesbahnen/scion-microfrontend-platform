@@ -128,7 +128,7 @@
     "ng-packagr": "22.0.0",
     "npm-run-all2": "9.0.2",
     "prismjs": "1.30.0",
-    "serve": "14.2.6",
+    "serve": "14.2.8",
     "source-map-explorer": "2.5.3",
     "typedoc": "0.28.19",
     "typescript": "6.0.3",
