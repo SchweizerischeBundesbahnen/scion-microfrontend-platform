@@ -75,8 +75,8 @@ export class NullBrokerGateway implements BrokerGateway {
     console.log('[NullBrokerGateway] Using \'NullBrokerGateway\'. Messages cannot be sent or received.');
   }
 
-  public isConnected(): Promise<boolean> {
-    return Promise.resolve(true);
+  public async isConnected(): Promise<boolean> {
+    return false;
   }
 
   public get message$(): Observable<MessageEvent<MessageEnvelope>> {
