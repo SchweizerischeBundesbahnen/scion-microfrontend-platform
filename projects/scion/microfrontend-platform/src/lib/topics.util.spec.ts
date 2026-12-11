@@ -12,18 +12,18 @@ import {Topics} from './topics.util';
 describe('Topics', () => {
 
   it('should detect wildcard segments in the topic', () => {
-    expect(Topics.containsWildcardSegments('myhome/livingroom/temperature')).toBeFalse();
-    expect(Topics.containsWildcardSegments('myhome/livingroom/:measurement')).toBeTrue();
-    expect(Topics.containsWildcardSegments('myhome/kitchen/:measurement')).toBeTrue();
-    expect(Topics.containsWildcardSegments('myhome/:room/temperature')).toBeTrue();
-    expect(Topics.containsWildcardSegments('myhome/:room/:measurement')).toBeTrue();
-    expect(Topics.containsWildcardSegments(':building/kitchen/:measurement')).toBeTrue();
-    expect(Topics.containsWildcardSegments('myhome/:/temperature')).toBeFalse();
+    expect(Topics.containsWildcardSegments('myhome/livingroom/temperature')).toBe(false);
+    expect(Topics.containsWildcardSegments('myhome/livingroom/:measurement')).toBe(true);
+    expect(Topics.containsWildcardSegments('myhome/kitchen/:measurement')).toBe(true);
+    expect(Topics.containsWildcardSegments('myhome/:room/temperature')).toBe(true);
+    expect(Topics.containsWildcardSegments('myhome/:room/:measurement')).toBe(true);
+    expect(Topics.containsWildcardSegments(':building/kitchen/:measurement')).toBe(true);
+    expect(Topics.containsWildcardSegments('myhome/:/temperature')).toBe(false);
   });
 
   it('should detect wildcard segment', () => {
-    expect(Topics.isWildcardSegment(':room')).toBeTrue();
-    expect(Topics.isWildcardSegment('kitchen')).toBeFalse();
+    expect(Topics.isWildcardSegment(':room')).toBe(true);
+    expect(Topics.isWildcardSegment('kitchen')).toBe(false);
   });
 
   it('should split topic into its segments', () => {
@@ -36,8 +36,12 @@ describe('Topics', () => {
   });
 
   it('should compute wildcard segment permutations', () => {
-    expect(Topics.computeWildcardSegmentPermutations('topic', '*')).toEqual(jasmine.arrayWithExactContents(['topic', '*']));
-    expect(Topics.computeWildcardSegmentPermutations('myhome/kitchen/temperature', '*')).toEqual(jasmine.arrayWithExactContents([
+    const topicPermutations = Topics.computeWildcardSegmentPermutations('topic', '*');
+    expect(topicPermutations).toHaveLength(2);
+    expect(topicPermutations).toEqual(expect.arrayContaining(['topic', '*']));
+    const temperaturePermutations = Topics.computeWildcardSegmentPermutations('myhome/kitchen/temperature', '*');
+    expect(temperaturePermutations).toHaveLength(8);
+    expect(temperaturePermutations).toEqual(expect.arrayContaining([
       'myhome/kitchen/temperature',
       'myhome/kitchen/*',
       'myhome/*/temperature',
@@ -63,69 +67,69 @@ describe('Topics', () => {
   });
 
   it('should detect empty topic segments', () => {
-    expect(Topics.containsEmptySegments('')).toBeTrue();
-    expect(Topics.containsEmptySegments('/')).toBeTrue();
-    expect(Topics.containsEmptySegments('/a')).toBeTrue();
-    expect(Topics.containsEmptySegments('a/')).toBeTrue();
-    expect(Topics.containsEmptySegments('/a/')).toBeTrue();
-    expect(Topics.containsEmptySegments('a//c')).toBeTrue();
-    expect(Topics.containsEmptySegments('/a/b/')).toBeTrue();
-    expect(Topics.containsEmptySegments('/a/b')).toBeTrue();
-    expect(Topics.containsEmptySegments('a/b/')).toBeTrue();
-    expect(Topics.containsEmptySegments('/a/b/c')).toBeTrue();
-    expect(Topics.containsEmptySegments('/a/b/c/')).toBeTrue();
-    expect(Topics.containsEmptySegments('a/b/c/')).toBeTrue();
-    expect(Topics.containsEmptySegments('a/b/c')).toBeFalse();
-    expect(Topics.containsEmptySegments('a')).toBeFalse();
+    expect(Topics.containsEmptySegments('')).toBe(true);
+    expect(Topics.containsEmptySegments('/')).toBe(true);
+    expect(Topics.containsEmptySegments('/a')).toBe(true);
+    expect(Topics.containsEmptySegments('a/')).toBe(true);
+    expect(Topics.containsEmptySegments('/a/')).toBe(true);
+    expect(Topics.containsEmptySegments('a//c')).toBe(true);
+    expect(Topics.containsEmptySegments('/a/b/')).toBe(true);
+    expect(Topics.containsEmptySegments('/a/b')).toBe(true);
+    expect(Topics.containsEmptySegments('a/b/')).toBe(true);
+    expect(Topics.containsEmptySegments('/a/b/c')).toBe(true);
+    expect(Topics.containsEmptySegments('/a/b/c/')).toBe(true);
+    expect(Topics.containsEmptySegments('a/b/c/')).toBe(true);
+    expect(Topics.containsEmptySegments('a/b/c')).toBe(false);
+    expect(Topics.containsEmptySegments('a')).toBe(false);
   });
 
   it('should validate a topic', () => {
     expect(Topics.validateTopic('a/b/c', {exactTopic: true})).toBeNull();
     expect(Topics.validateTopic('a/b/c', {exactTopic: false})).toBeNull();
 
-    expect(Topics.validateTopic('a/:b/c', {exactTopic: true})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('a/:b/c', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
     expect(Topics.validateTopic('a/:b/c', {exactTopic: false})).toBeNull();
 
-    expect(Topics.validateTopic(':a/b/c', {exactTopic: true})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic(':a/b/c', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
     expect(Topics.validateTopic(':a/b/c', {exactTopic: false})).toBeNull();
 
-    expect(Topics.validateTopic('a/:b/c', {exactTopic: true})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('a/:b/c', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
     expect(Topics.validateTopic('a/:b/c', {exactTopic: false})).toBeNull();
 
-    expect(Topics.validateTopic('a/b/:c', {exactTopic: true})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('a/b/:c', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
     expect(Topics.validateTopic('a/b/:c', {exactTopic: false})).toBeNull();
 
-    expect(Topics.validateTopic(':a/:b/:c', {exactTopic: true})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic(':a/:b/:c', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
     expect(Topics.validateTopic(':a/:b/:c', {exactTopic: false})).toBeNull();
 
-    expect(Topics.validateTopic(null, {exactTopic: true})).toMatch(/IllegalTopicError/);
-    expect(Topics.validateTopic(null, {exactTopic: false})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic(null, {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic(null, {exactTopic: false})?.message).toMatch(/IllegalTopicError/);
 
-    expect(Topics.validateTopic(undefined, {exactTopic: true})).toMatch(/IllegalTopicError/);
-    expect(Topics.validateTopic(undefined, {exactTopic: false})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic(undefined, {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic(undefined, {exactTopic: false})?.message).toMatch(/IllegalTopicError/);
 
-    expect(Topics.validateTopic('', {exactTopic: true})).toMatch(/IllegalTopicError/);
-    expect(Topics.validateTopic('', {exactTopic: false})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('', {exactTopic: false})?.message).toMatch(/IllegalTopicError/);
 
-    expect(Topics.validateTopic('/', {exactTopic: true})).toMatch(/IllegalTopicError/);
-    expect(Topics.validateTopic('/', {exactTopic: false})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('/', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('/', {exactTopic: false})?.message).toMatch(/IllegalTopicError/);
 
-    expect(Topics.validateTopic('/a', {exactTopic: true})).toMatch(/IllegalTopicError/);
-    expect(Topics.validateTopic('/a', {exactTopic: false})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('/a', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('/a', {exactTopic: false})?.message).toMatch(/IllegalTopicError/);
 
-    expect(Topics.validateTopic('a/', {exactTopic: true})).toMatch(/IllegalTopicError/);
-    expect(Topics.validateTopic('a/', {exactTopic: false})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('a/', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('a/', {exactTopic: false})?.message).toMatch(/IllegalTopicError/);
 
-    expect(Topics.validateTopic('/a/', {exactTopic: true})).toMatch(/IllegalTopicError/);
-    expect(Topics.validateTopic('/a/', {exactTopic: false})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('/a/', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('/a/', {exactTopic: false})?.message).toMatch(/IllegalTopicError/);
 
-    expect(Topics.validateTopic('/a/b/c', {exactTopic: true})).toMatch(/IllegalTopicError/);
-    expect(Topics.validateTopic('/a/b/c', {exactTopic: false})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('/a/b/c', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('/a/b/c', {exactTopic: false})?.message).toMatch(/IllegalTopicError/);
 
-    expect(Topics.validateTopic('a/b/c/', {exactTopic: true})).toMatch(/IllegalTopicError/);
-    expect(Topics.validateTopic('a/b/c/', {exactTopic: false})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('a/b/c/', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('a/b/c/', {exactTopic: false})?.message).toMatch(/IllegalTopicError/);
 
-    expect(Topics.validateTopic('a//b', {exactTopic: true})).toMatch(/IllegalTopicError/);
-    expect(Topics.validateTopic('a//b', {exactTopic: false})).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('a//b', {exactTopic: true})?.message).toMatch(/IllegalTopicError/);
+    expect(Topics.validateTopic('a//b', {exactTopic: false})?.message).toMatch(/IllegalTopicError/);
   });
 });

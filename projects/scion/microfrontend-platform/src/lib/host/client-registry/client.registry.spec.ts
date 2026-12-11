@@ -58,8 +58,11 @@ describe('ClientRegistry', () => {
     Beans.get(ClientRegistry).registerClient(client4);
     Beans.get(ClientRegistry).registerClient(client5);
 
-    expect(Beans.get(ClientRegistry).getByApplication('app-1')).toEqual(jasmine.arrayWithExactContents([client1, client2, client3]));
-    expect(Beans.get(ClientRegistry).getByApplication('app-2')).toEqual(jasmine.arrayWithExactContents([client4, client5]));
+    expect(Beans.get(ClientRegistry).getByApplication('app-1')).toHaveLength(3);
+    expect(Beans.get(ClientRegistry).getByApplication('app-1')).toEqual(expect.arrayContaining([client1, client2, client3]));
+
+    expect(Beans.get(ClientRegistry).getByApplication('app-2')).toHaveLength(2);
+    expect(Beans.get(ClientRegistry).getByApplication('app-2')).toEqual(expect.arrayContaining([client4, client5]));
   });
 
   it('should unregister a client', async () => {

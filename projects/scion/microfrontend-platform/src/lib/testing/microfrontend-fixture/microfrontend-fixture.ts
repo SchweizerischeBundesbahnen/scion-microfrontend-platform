@@ -25,10 +25,8 @@ import {OutletRouter} from '../../client/router-outlet/outlet-router';
  *
  * Note that the script runs in a separate scripting/browsing context having the same origin as the current document.
  *
- * Transpilation: a separate build script is required to transpile the scripts, which are then served by the angular dev server as assets.
- * See also:
- * - angular.json: projects > @scion/microfrontend-platform > architect > test > assets
- * - package.json: microfrontend-platform-testing-scripts:build
+ * The `serve-esbuild-scripts` plugin in `vitest.config.ts` bundles fixture scripts in memory on request.
+ * Rerun the test after editing a fixture or one of its imports to load the updated bundle.
  *
  * ---
  * ### Usage:
@@ -176,7 +174,7 @@ export class MicrofrontendFixture {
       complete: `oncomplete@${uuid}`,
       load: `onload@${uuid}`,
     };
-    const html = this.createHtmlToInvokeScript(scriptPath.replace(/\.ts$/, '.js'), functionName, args ?? {}, channels);
+    const html = this.createHtmlToInvokeScript(scriptPath, functionName, args ?? {}, channels);
     const url = URL.createObjectURL(new Blob([html], {type: 'text/html'}));
     this._disposables.add(() => URL.revokeObjectURL(url));
 
