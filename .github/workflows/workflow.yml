@@ -134,7 +134,7 @@ jobs:
         with:
           path: ./node_modules
           key: node_modules-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
-      - run: npm run test:ci
+      - run: npm run test:headless -- --no-watch
   analyze:
     name: 'Analyzing'
     needs: install

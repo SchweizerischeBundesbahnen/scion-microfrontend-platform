@@ -6,11 +6,12 @@
     "rootDir": "../../..",
     "outDir": "../../../out-tsc/microfrontend-platform.client-application-bundle-analyzer.spec",
     "types": [
-      "jasmine"
-    ],
-    "resolveJsonModule": true
+      "node",
+      "vitest/globals"
+    ]
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*.spec.ts",
+    "vitest.config.ts"
   ]
 }

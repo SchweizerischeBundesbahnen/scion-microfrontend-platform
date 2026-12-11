@@ -10,12 +10,11 @@
     "inlineSources": true,
     "types": []
   },
-    "include": [
+  "include": [
     "src/**/*.ts"
   ],
   "exclude": [
     "**/*.spec.ts",
-    "**/*.script.ts",
-    "src/test.ts"
+    "**/*.script.ts"
   ]
 }
