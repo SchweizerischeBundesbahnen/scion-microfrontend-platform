@@ -72,7 +72,7 @@ export abstract class BrokerGateway {
 export class NullBrokerGateway implements BrokerGateway {
 
   constructor() {
-    console.log('[NullBrokerGateway] Using \'NullBrokerGateway\'. Messages cannot be sent or received.');
+    console.log('[NullBrokerGateway] Not connected to the host. Messages cannot be sent or received.');
   }
 
   public async isConnected(): Promise<boolean> {

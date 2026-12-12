@@ -134,15 +134,18 @@ export class MicrofrontendPlatform {
   }
 
   /**
-   * Registers a callback function to be executed when the platform enters the specified {@link PlatformState}.
-   * If already in that state, the callback is executed immediately.
+   * Registers a callback function to run when the platform enters the specified {@link PlatformState}.
+   * If already in that state, the callback runs immediately.
    *
-   * If the provided callback function returns a promise, that promise is not awaited.
-   * To ensure that the provided cleanup logic is executed before the browser unloads the page,
-   * the callback function registered with the {@link PlatformState.Stopping} or {@link PlatformState.Stopped} state must be synchronous.
+   * Callbacks run in registration order. Asynchronous callbacks are allowed for {@link PlatformState.Starting}
+   * and {@link PlatformState.Started}, but returned promises are not awaited.
    *
-   * @param  state - the state to wait for.
-   * @param  callbackFn - callback function to be executed.
+   * For {@link PlatformState.Stopping} and {@link PlatformState.Stopped}, callbacks must be synchronous
+   * because the platform typically stops during page unload, where asynchronous tasks are not guaranteed
+   * to execute.
+   *
+   * @param state - Specifies the state to wait for.
+   * @param callbackFn - Specifies the callback function to execute.
    */
   public static onState(state: PlatformState.Starting | PlatformState.Started, callbackFn: () => void | Promise<void>): void;
   public static onState(state: PlatformState.Stopping | PlatformState.Stopped, callbackFn: () => void): void;

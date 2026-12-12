@@ -20,7 +20,7 @@ export interface ConnectOptions {
    * Disabling this flag can be useful in tests to not connect to the platform host but still have platform beans available.
    * In this mode, messaging is disabled, i.e., sending and receiving messages results in a NOOP.
    *
-   * By default, this flag is set to `true`.
+   * Defaults to `true`.
    */
   connect?: boolean;
   /**

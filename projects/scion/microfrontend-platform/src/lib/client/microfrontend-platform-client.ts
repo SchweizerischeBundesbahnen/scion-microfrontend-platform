@@ -66,7 +66,11 @@ export class MicrofrontendPlatformClient {
     return MicrofrontendPlatform.startPlatform(() => {
       // Provide environment for running the platform as client.
       providePlatformEnvironment({symbolicName, isPlatformHost: false});
-      provideClientEnvironment({...connectOptions, connectRunlevel: Runlevel.Zero});
+      provideClientEnvironment({
+        ...connectOptions,
+        connectRunlevel: Runlevel.Zero,
+        connect: connectOptions?.connect ?? window !== window.parent,
+      });
 
       // Provide initializers to start the platform as client.
       provideClientStartupInitializers();
