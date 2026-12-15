@@ -25,7 +25,7 @@ import {OutletRouter} from '../../client/router-outlet/outlet-router';
  *
  * Note that the script runs in a separate scripting/browsing context having the same origin as the current document.
  *
- * The `serve-esbuild-scripts` plugin in `vitest.config.ts` bundles fixture scripts in memory on request.
+ * The `serve-esbuild-scripts` plugin in `vitest.config.mts` bundles fixture scripts in memory on request.
  * Rerun the test after editing a fixture or one of its imports to load the updated bundle.
  *
  * ---

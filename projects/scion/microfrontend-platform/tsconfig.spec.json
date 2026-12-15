@@ -11,7 +11,7 @@
   },
   "include": [
     "src/**/*.ts",
-    "vitest.config.ts"
+    "vitest.config.mts"
   ],
   "exclude": [
     "**/*.script.ts" // "*.script.ts" files are included in a separate TypeScript config tsconfig.script.spec.json.

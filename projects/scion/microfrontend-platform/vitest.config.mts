@@ -17,11 +17,16 @@ import {type BuildContext, context} from 'esbuild';
 import {existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 
+// Use local browser installed by postinstall for both IDE and with npm run scripts.
+process.env['PLAYWRIGHT_BROWSERS_PATH'] ??= '0';
+
 export default defineConfig({
   plugins: [serveFixtureScripts()],
   test: {
     exclude: ['**/spec.util.spec.ts'],
     globals: true, // skip explicit imports in tests for global APIs https://vitest.dev/config/globals
+    restoreMocks: true,
+    environment: 'node', // Scan specs in Node so that browser mode (see angular.json) doesn't reuse preParse's transform.
     experimental: {
       // Opt in to cross-file .only without affecting the IDE's exact test-name filters.
       // Note: experimental flag, does not work reliably when re-building tests (https://github.com/angular/angular/issues/72471).
