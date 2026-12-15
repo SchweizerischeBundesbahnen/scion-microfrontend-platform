@@ -26,14 +26,15 @@
           "options": {
             "browsers": ["chromium"],
             "tsConfig": "projects/scion/microfrontend-platform/tsconfig.spec.json",
-            "runnerConfig": "projects/scion/microfrontend-platform/vitest.config.ts"
+            "runnerConfig": "projects/scion/microfrontend-platform/vitest.config.mts",
+            "polyfills": []
           }
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
             "lintFilePatterns": [
-              "projects/scion/microfrontend-platform/**/*.ts",
+              "projects/scion/microfrontend-platform/**/*.{ts,mts}",
               "projects/scion/microfrontend-platform/**/*.html"
             ],
             "eslintConfig": "projects/scion/microfrontend-platform/eslint.config.js"
@@ -76,7 +77,7 @@
           "options": {
             "buildTarget": "@scion/microfrontend-platform.client-application-bundle-analyzer:build",
             "tsConfig": "projects/scion/microfrontend-platform.client-application-bundle-analyzer/tsconfig.spec.json",
-            "runnerConfig": "projects/scion/microfrontend-platform.client-application-bundle-analyzer/vitest.config.ts",
+            "runnerConfig": "projects/scion/microfrontend-platform.client-application-bundle-analyzer/vitest.config.mts",
             "watch": false
           }
         },
@@ -84,7 +85,7 @@
           "builder": "@angular-eslint/builder:lint",
           "options": {
             "lintFilePatterns": [
-              "projects/scion/microfrontend-platform.client-application-bundle-analyzer/**/*.ts",
+              "projects/scion/microfrontend-platform.client-application-bundle-analyzer/**/*.{ts,mts}",
               "projects/scion/microfrontend-platform.client-application-bundle-analyzer/**/*.html"
             ],
             "eslintConfig": "projects/scion/microfrontend-platform.client-application-bundle-analyzer/eslint.config.js"

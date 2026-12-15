@@ -46,3 +46,8 @@ Thumbs.db
 
 # lib source
 /src-lib
+
+# vitest
+__screenshots__
+.vitest
+.vitest-attachments

@@ -13,9 +13,13 @@
 
 import {defineConfig} from 'vitest/config';
 
+// Use local browser installed by postinstall for both IDE and with npm run scripts.
+process.env['PLAYWRIGHT_BROWSERS_PATH'] ??= '0';
+
 export default defineConfig({
   test: {
-    environment: 'node',
+    restoreMocks: true,
+    environment: 'node', // Scan specs in Node so that browser mode (see angular.json) doesn't reuse preParse's transform.
     globals: true, // skip explicit imports in tests for global APIs https://vitest.dev/config/globals
   },
 });

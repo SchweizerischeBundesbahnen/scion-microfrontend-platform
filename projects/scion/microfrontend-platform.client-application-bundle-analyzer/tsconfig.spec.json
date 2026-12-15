@@ -12,6 +12,6 @@
   },
   "include": [
     "src/**/*.spec.ts",
-    "vitest.config.ts"
+    "vitest.config.mts"
   ]
 }
