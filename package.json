@@ -112,7 +112,7 @@
     "angular-eslint": "22.8.0",
     "asciidoctor": "4.0.0",
     "conventional-changelog-cli": "5.0.0",
-    "cpx2": "9.0.0",
+    "cpx2": "9.1.1",
     "cross-env": "10.1.0",
     "esbuild": "0.28.1",
     "eslint": "10.5.0",
@@ -126,7 +126,7 @@
     "typedoc": "0.28.19",
     "typescript": "6.0.3",
     "typescript-eslint": "8.62.0",
-    "vercel": "54.21.1",
+    "vercel": "69.12.0",
     "vitest": "5.1.2"
   },
   "repository": {
