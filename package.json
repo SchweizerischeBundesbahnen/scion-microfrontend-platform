@@ -126,7 +126,7 @@
     "typedoc": "0.28.19",
     "typescript": "6.0.3",
     "typescript-eslint": "8.62.0",
-    "vercel": "54.21.1",
+    "vercel": "69.12.0",
     "vitest": "5.1.2"
   },
   "repository": {
